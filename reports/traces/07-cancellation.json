@@ -1,0 +1,118 @@
+{
+  "cancel_response": {
+    "http_status": 202,
+    "body": {
+      "request_id": "9e5f3b44-a49d-41d6-9e52-18b15a960a9f",
+      "status": "cancellation_requested"
+    }
+  },
+  "final": {
+    "session_id": "08f5243b-99de-491c-b789-341a739916f9",
+    "request_id": "9e5f3b44-a49d-41d6-9e52-18b15a960a9f",
+    "status": "cancelled",
+    "answer": "Запрос отменён.",
+    "replay": false,
+    "trace_id": "943376b7e83d42948690594b20a5f84f",
+    "stream_metrics": {
+      "ttft_ms": 184.27,
+      "final_text_ttft_ms": 184.27,
+      "total_ms": 184.38,
+      "text_events": 1
+    }
+  },
+  "stored": {
+    "request_id": "9e5f3b44-a49d-41d6-9e52-18b15a960a9f",
+    "session_id": "08f5243b-99de-491c-b789-341a739916f9",
+    "query": "Сравни ограничения файлов на разных тарифах, проверь мой текущий тариф и свободное место.",
+    "config": "baseline",
+    "status": "cancelled",
+    "result": {
+      "answer": "Запрос отменён.",
+      "status": "cancelled",
+      "request_id": "9e5f3b44-a49d-41d6-9e52-18b15a960a9f",
+      "session_id": "08f5243b-99de-491c-b789-341a739916f9"
+    },
+    "created_at": "2026-12-18T20:11:16.705922+00:00",
+    "finished_at": "2026-12-18T20:11:16.830920+00:00"
+  },
+  "events": [
+    {
+      "event": "start",
+      "data": {
+        "session_id": "08f5243b-99de-491c-b789-341a739916f9",
+        "request_id": "9e5f3b44-a49d-41d6-9e52-18b15a960a9f"
+      }
+    },
+    {
+      "event": "delta",
+      "data": {
+        "text": "Запрос отменён.",
+        "provisional": false
+      }
+    },
+    {
+      "event": "final",
+      "data": {
+        "session_id": "08f5243b-99de-491c-b789-341a739916f9",
+        "request_id": "9e5f3b44-a49d-41d6-9e52-18b15a960a9f",
+        "status": "cancelled",
+        "answer": "Запрос отменён.",
+        "replay": false,
+        "trace_id": "943376b7e83d42948690594b20a5f84f",
+        "stream_metrics": {
+          "ttft_ms": 184.27,
+          "final_text_ttft_ms": 184.27,
+          "total_ms": 184.38,
+          "text_events": 1
+        }
+      }
+    }
+  ],
+  "trace": {
+    "trace_id": "943376b7e83d42948690594b20a5f84f",
+    "namespace": "test-exp-ef0fb0bf53534cff94473f685dca563c",
+    "user_id": "alice",
+    "tenant_id": "aurora",
+    "role": "user",
+    "session_id": "08f5243b-99de-491c-b789-341a739916f9",
+    "request_id": "9e5f3b44-a49d-41d6-9e52-18b15a960a9f",
+    "config": "baseline",
+    "query": "Сравни ограничения файлов на разных тарифах, проверь мой текущий тариф и свободное место.",
+    "started_at": "2026-12-18T20:11:16.674122+00:00",
+    "events": [
+      {
+        "event": "reservation",
+        "at_ms": 37.7,
+        "replay": false
+      },
+      {
+        "event": "history",
+        "at_ms": 49.05,
+        "messages": []
+      },
+      {
+        "event": "cancelled",
+        "at_ms": 138.47
+      },
+      {
+        "event": "result",
+        "at_ms": 159.22,
+        "result": {
+          "session_id": "08f5243b-99de-491c-b789-341a739916f9",
+          "request_id": "9e5f3b44-a49d-41d6-9e52-18b15a960a9f",
+          "status": "cancelled",
+          "answer": "Запрос отменён.",
+          "replay": false
+        }
+      }
+    ],
+    "duration_ms": 159.25,
+    "status": "cancelled",
+    "stream": {
+      "ttft_ms": 184.27,
+      "final_text_ttft_ms": 184.27,
+      "total_ms": 184.38,
+      "text_events": 1
+    }
+  }
+}

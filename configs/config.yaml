@@ -1,0 +1,50 @@
+
+defaults:
+  - agent: baseline
+  - _self_
+
+database:
+  url: ${oc.env:DATABASE_URL}
+
+embedding:
+  model: intfloat/multilingual-e5-small
+  revision: "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  device: cpu
+  dimension: 384
+  batch_size: 16
+
+chunking:
+  chunk_size: 600
+  overlap: 100
+
+reranker:
+  model: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+  revision: "1427fd652930e4ba29e8149678df786c240d8825"
+  device: cpu
+  batch_size: 16
+
+llm:
+  provider: ollama
+  base_url: ${oc.env:OLLAMA_BASE_URL,http://127.0.0.1:11434}
+  model: qwen3:8b
+  digest: "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  temperature: 0.0
+  num_ctx: 8192
+  num_predict: 512
+  think: false
+  keep_alive: "30m"
+  timeout_seconds: 120
+  max_retries: 1
+
+domain:
+  base_url: ${oc.env:DOMAIN_BASE_URL,http://127.0.0.1:8001}
+  timeout_seconds: 10
+
+runtime:
+  max_steps: 6
+  max_tool_calls: 8
+  max_context_chars: 16000
+  max_concurrency: 4
+  request_timeout_seconds: 180
+  max_repeated_tool_calls: 2
+  max_output_tokens: 3072

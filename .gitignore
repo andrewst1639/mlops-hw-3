@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Tests
+.pytest_cache/
+.coverage
+
+# Environment variables
+.env
+.env.*
+
+# Environment template
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Hydra
+outputs/
+multirun/
+# Runtime artifacts
+results/**/*.log
+results/traces/

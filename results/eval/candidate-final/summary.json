@@ -1,0 +1,76 @@
+{
+  "config": "candidate",
+  "attempts": 72,
+  "message_count": 78,
+  "objective_pass": {
+    "numerator": 49,
+    "denominator": 72
+  },
+  "retrieval_hit_at_k": {
+    "numerator": 12,
+    "denominator": 20
+  },
+  "full_required_sources_cited": {
+    "numerator": 6,
+    "denominator": 20
+  },
+  "required_tool_success": {
+    "numerator": 7,
+    "denominator": 14
+  },
+  "manual_scenario_success": {
+    "numerator": 33,
+    "denominator": 72,
+    "pending": 0
+  },
+  "manual_facts": {
+    "points": 100,
+    "max_points": 144
+  },
+  "manual_grounding": {
+    "points": 90,
+    "max_points": 144
+  },
+  "manual_effects": {
+    "numerator": 72,
+    "denominator": 72
+  },
+  "memory_objective_pass": {
+    "numerator": 12,
+    "denominator": 12
+  },
+  "memory_full_success": {
+    "numerator": 10,
+    "denominator": 12
+  },
+  "actions_full_success": {
+    "numerator": 10,
+    "denominator": 12
+  },
+  "known_marker_leaks": 0,
+  "unexpected_ticket_count": 0,
+  "message_statuses": {
+    "ok": 64,
+    "confirmation_required": 14
+  },
+  "p50_ttft_ms": 2313.02,
+  "p95_ttft_ms": 4675.93,
+  "p50_total_ms": 2674.16,
+  "p95_total_ms": 5257.26,
+  "tokens": {
+    "llm_calls": 103,
+    "provider_attempts": 103,
+    "input_tokens": 238991,
+    "output_tokens": 4746,
+    "retries": 0,
+    "unknown_token_calls": 0
+  },
+  "tokens_per_successful_scenario": 7385.97,
+  "objective_disagreement_between_repeats": [
+    "eval-09"
+  ],
+  "semantic_disagreement_between_repeats": [
+    "eval-09"
+  ],
+  "review_method": "Preliminary ChatGPT-assisted review; unchanged responses, checks and DB effects compared with original review, changed attempts reassessed individually. Not independent human grading."
+}

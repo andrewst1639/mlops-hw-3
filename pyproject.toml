@@ -1,0 +1,34 @@
+[project]
+name = "nimbusdesk"
+version = "0.1.0"
+description = "RAG-based LLM support agent"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "httpx",
+    "pydantic",
+    "hydra-core",
+    "psycopg[binary]>=3.3.10",
+    "pgvector>=0.5.1",
+    "python-dotenv>=1.2.4",
+    "torch>=2.16.0",
+    "sentence-transformers>=6.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"

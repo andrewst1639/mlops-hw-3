@@ -1,0 +1,6 @@
+name: candidate
+
+retrieval:
+  top_k: 5
+  candidate_pool_size: 15
+  rerank: true

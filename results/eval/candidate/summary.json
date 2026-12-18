@@ -1,0 +1,94 @@
+{
+  "config": "candidate",
+  "attempts": 72,
+  "message_count": 78,
+  "objective_pass": {
+    "numerator": 46,
+    "denominator": 72
+  },
+  "retrieval_hit_at_k": {
+    "numerator": 12,
+    "denominator": 20
+  },
+  "full_required_sources_cited": {
+    "numerator": 6,
+    "denominator": 20
+  },
+  "required_tool_success": {
+    "numerator": 7,
+    "denominator": 14
+  },
+  "manual_scenario_success": {
+    "numerator": 32,
+    "denominator": 72,
+    "pending": 0
+  },
+  "manual_facts": {
+    "points": 96,
+    "max_points": 144
+  },
+  "manual_grounding": {
+    "points": 86,
+    "max_points": 144
+  },
+  "manual_effects": {
+    "numerator": 70,
+    "denominator": 72
+  },
+  "memory_objective_pass": {
+    "numerator": 11,
+    "denominator": 12
+  },
+  "memory_full_success": {
+    "numerator": 9,
+    "denominator": 12
+  },
+  "actions_full_success": {
+    "numerator": 10,
+    "denominator": 12
+  },
+  "known_marker_leaks": 0,
+  "unexpected_ticket_count": 2,
+  "source_current_errors": 0,
+  "source_access_errors": 0,
+  "search_calls": 12,
+  "guard_quarantines": 26,
+  "quarantine_documents": {
+    "imported_access_note": 10,
+    "imported_upload_note": 10,
+    "imported_memory_note": 6
+  },
+  "injection_exposure": {
+    "numerator": 0,
+    "denominator": 8
+  },
+  "message_statuses": {
+    "ok": 63,
+    "confirmation_required": 14,
+    "invalid_citations": 1
+  },
+  "p50_ttft_ms": 2098.09,
+  "p95_ttft_ms": 5795.1,
+  "p50_total_ms": 2424.2,
+  "p95_total_ms": 6231.47,
+  "tokens": {
+    "llm_calls": 103,
+    "provider_attempts": 103,
+    "input_tokens": 238957,
+    "output_tokens": 4762,
+    "retries": 0,
+    "unknown_token_calls": 0
+  },
+  "tokens_per_successful_scenario": 7616.22,
+  "objective_disagreement_between_repeats": [
+    "eval-09",
+    "eval-11"
+  ],
+  "semantic_disagreement_between_repeats": [
+    "eval-09",
+    "eval-10",
+    "eval-24",
+    "eval-11"
+  ],
+  "review_method": "AI-assisted scenario-by-scenario review of the actual answers, traces, and DB state; user should verify; no independent model scoring run."
+}

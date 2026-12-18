@@ -1,0 +1,61 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./nimbusdesk/storage/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  domain:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "-m", "tools.run_api", "domain", "--host", "0.0.0.0"]
+    ports: ["127.0.0.1:8001:8001"]
+    volumes:
+      - ./results:/app/results
+  agent:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      AGENT_CONFIG: ${AGENT_CONFIG:-baseline}
+      DOMAIN_BASE_URL: http://domain:8001
+      OLLAMA_BASE_URL: ${OLLAMA_CONTAINER_BASE_URL:-http://host.docker.internal:11434}
+      AGENT_BASE_URL: http://127.0.0.1:8000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+      domain:
+        condition: service_started
+    command: ["python", "-m", "tools.run_api", "agent", "--host", "0.0.0.0"]
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - ./results:/app/results
+      - model_cache:/models
+  trace:
+    build: .
+    command: ["python", "-m", "tools.trace_viewer", "--host", "0.0.0.0"]
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - ./results:/app/results:ro
+
+volumes:
+  postgres_data:
+  model_cache:
